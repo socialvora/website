@@ -1,0 +1,7 @@
+// SCSS ENTRY. Order matters: tokens -> base -> ui.
+// Everything lives inside Tailwind's cascade layers (base / components),
+// so Tailwind classes written on elements can still override it.
+// IMPORTANT: layout.tsx must import tailwind.css BEFORE this file.
+@use "tokens";
+@use "base";
+@use "ui";

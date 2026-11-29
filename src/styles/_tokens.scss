@@ -1,0 +1,50 @@
+// DESIGN TOKENS: change brand colours here, once.
+$light: (
+  bg: #fff,
+  bg2: #f6f2ff,
+  ink: #1c0a52,
+  mut: #5b5478,
+  card: #fff,
+  line: #e5dcf7,
+  dark: #1c0a52,
+);
+$dark: (
+  bg: #10082b,
+  bg2: #190d3d,
+  ink: #f1ebff,
+  mut: #b4a9d6,
+  card: #1a0f40,
+  line: #34246b,
+  dark: #0b0520,
+);
+
+@mixin vars($map) {
+  @each $name, $value in $map {
+    --#{$name}: #{$value};
+  }
+}
+
+@layer base {
+  :root {
+    @include vars($light);
+    --pri: #7a1fe0;
+    --mag: #d61fff;
+    --grad: linear-gradient(135deg, #4a0fd6, #9b1fe8 55%, #e11fff);
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      @include vars($dark);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    @include vars($dark);
+    color-scheme: dark;
+  }
+}
