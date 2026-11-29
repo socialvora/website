@@ -1,3 +1,4 @@
+import BrandLogo from "./BrandLogo";
 import { nav } from "@/content/site";
 import { getSections, getSite } from "@/lib/content";
 
@@ -7,8 +8,9 @@ export default async function Footer() {
     <footer className="bg-dark pt-11 pb-[26px] text-sm text-[#cfc4f2]">
       <div className="wrap">
         <div className="flex flex-wrap items-start justify-between gap-[30px]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.jpg" alt="SocialVora digital marketing agency logo" className="h-11 rounded-[10px] bg-white px-2.5 py-1" />
+          <div className="rounded-[10px] bg-white px-2.5 py-1">
+            <BrandLogo />
+          </div>
           <nav className="flex flex-wrap gap-5">
             {nav.filter((n) => sections[n.section]).map((n) => (
               <a key={n.href} href={n.href} className="hover:text-white">{n.label}</a>
