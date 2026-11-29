@@ -1,0 +1,33 @@
+/* TAILWIND ENTRY (plain CSS on purpose: Tailwind must not go through Sass).
+   Tailwind = page layout & spacing. SCSS = design tokens + reusable UI pieces. */
+@import "tailwindcss";
+
+/* Brand colours come from the CSS variables in styles/_tokens.scss,
+   so light/dark mode switches automatically. Use as: bg-card, text-mut, border-line ... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-pri: var(--pri);
+  --color-mag: var(--mag);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-dark: var(--dark);
+}
+
+/* Same breakpoints as the original design: md: = 861px and up, sm: = 561px and up */
+@theme {
+  --breakpoint-sm: 561px;
+  --breakpoint-md: 861px;
+}
+
+@utility wrap {
+  margin-inline: auto;
+  max-width: 1160px;
+  padding-inline: 20px;
+}
+
+@utility bg-grad {
+  background-image: var(--grad);
+}
