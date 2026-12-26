@@ -1,5 +1,4 @@
-const barHeights = [38, 52, 46, 64, 58, 78, 92];
-const metrics = ["Reach", "Engagement", "Enquiries"];
+import Image from "next/image";
 
 export default function Hero() {
   return (
@@ -112,133 +111,68 @@ export default function Hero() {
             <path d="M330 80 C280 150 150 170 80 300" />
           </svg>
 
-          {/* Campaign overview */}
-          <div className="sv-float absolute top-[19%] left-[14%] flex h-[50%] w-[62%] flex-col rounded-2xl border border-violet-100 bg-white p-3 shadow-xl sm:p-5">
-            <p className="text-[10px] font-bold sm:text-xs">
-              Campaign overview
-            </p>
-            <div className="mt-1 h-1 w-20 rounded-full bg-violet-100" />
+          {/* Local shop ad */}
+          <div className="sv-float absolute top-[19%] left-[14%] h-[50%] w-[62%] overflow-hidden rounded-2xl border border-violet-100 bg-white shadow-xl">
+            <Image
+              src="/hero-shop-ad.webp"
+              alt=""
+              width={1240}
+              height={1000}
+              unoptimized
+              className="block size-full object-cover"
+            />
+          </div>
 
-            <div className="mt-2 flex min-h-0 flex-1 items-end gap-1.5 sm:gap-2">
-              {barHeights.map((height, index) => (
-                <span
-                  key={height}
-                  style={{ height: `${height}%` }}
-                  className={`flex-1 rounded-t-lg ${
-                    index === barHeights.length - 1
-                      ? "bg-violet-700"
-                      : "bg-violet-200"
-                  }`}
+          {/* Instagram profile */}
+          <div className="sv-float absolute top-[4%] right-[2%] z-10 w-[36%] overflow-hidden rounded-2xl border border-violet-100 bg-white shadow-xl [--sv-delay:-2s]">
+            <Image
+              src="/instagram-profile.webp"
+              alt=""
+              width={512}
+              height={755}
+              unoptimized
+              className="block h-auto w-full"
+            />
+            {/* Animated logo in a story ring; still logo for reduced motion */}
+            <div className="absolute top-[19.6%] left-1/2 aspect-square w-[31%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-linear-to-br from-[#4a00ff] via-[#9a00df] to-[#ff14b8] p-[2px]">
+              <picture>
+                <source
+                  srcSet="/logo-still.webp"
+                  media="(prefers-reduced-motion: reduce)"
                 />
-              ))}
-            </div>
-
-            <div className="mt-2 grid grid-cols-3 gap-1 sm:mt-3 sm:gap-2">
-              {metrics.map((label) => (
-                <div key={label} className="rounded-lg bg-violet-50 p-1.5 sm:p-2">
-                  <p className="hidden text-[9px] font-semibold text-[#625775] md:block">
-                    {label}
-                  </p>
-                  <div className="h-1 w-3/4 rounded-full bg-violet-400 md:mt-1" />
-                </div>
-              ))}
+                <img
+                  src="/logo-animated.webp"
+                  alt=""
+                  width={160}
+                  height={160}
+                  className="block size-full rounded-full border-2 border-white bg-white"
+                />
+              </picture>
             </div>
           </div>
 
-          {/* Social media post */}
-          <div className="sv-float absolute top-[4%] right-[2%] z-10 w-[36%] rounded-2xl border border-violet-100 bg-white p-2 shadow-xl [--sv-delay:-2s] sm:p-3">
-            <div className="mb-2 flex items-center gap-2">
-              <span className="size-4 rounded-full bg-violet-700 sm:size-6" />
-              <span className="h-1.5 w-1/3 rounded-full bg-violet-100" />
-            </div>
-            <div className="flex aspect-square flex-col justify-end gap-1.5 rounded-xl bg-linear-to-br from-[#261052] to-[#8900d0] p-2 sm:p-3">
-              <span className="h-1 w-2/5 rounded-full bg-white/80" />
-              <span className="h-1 w-1/4 rounded-full bg-white/50" />
-            </div>
-            <div className="mt-2 flex gap-2.5 text-violet-700">
-              <svg viewBox="0 0 24 24" className="size-3.5" fill="currentColor">
-                <path d="M12 21 3.5 13A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 8.5 7Z" />
-              </svg>
-              <svg
-                viewBox="0 0 24 24"
-                className="size-3.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinejoin="round"
-              >
-                <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z" />
-              </svg>
-              <svg
-                viewBox="0 0 24 24"
-                className="size-3.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinejoin="round"
-              >
-                <path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13" />
-              </svg>
-            </div>
+          {/* Client website */}
+          <div className="sv-float absolute bottom-[3%] left-0 h-[25%] w-[44%] [--sv-delay:-4s] overflow-hidden rounded-2xl border border-violet-100 bg-white shadow-xl">
+            <Image
+              src="/hero-institute-enquiries.webp"
+              alt=""
+              width={880}
+              height={500}
+              unoptimized
+              className="block size-full object-cover"
+            />
           </div>
 
-          {/* Website preview */}
-          <div className="sv-float absolute bottom-[4%] left-0 w-[44%] rounded-2xl border border-violet-100 bg-white shadow-xl [--sv-delay:-4s]">
-            <div className="flex items-center gap-1.5 border-b border-violet-100 px-3 py-2">
-              <span className="size-1.5 rounded-full bg-violet-300" />
-              <span className="size-1.5 rounded-full bg-violet-300" />
-              <span className="size-1.5 rounded-full bg-violet-300" />
-              <span className="ml-1 h-1.5 flex-1 rounded-full bg-violet-100" />
-            </div>
-            <div className="space-y-2 p-2.5 sm:p-3">
-              <div className="h-1.5 w-2/3 rounded-full bg-violet-900/60" />
-              <div className="h-1 w-1/2 rounded-full bg-violet-100" />
-              <div className="h-2.5 w-1/3 rounded-full bg-violet-700" />
-              <div className="grid grid-cols-3 gap-1.5">
-                <span className="h-4 rounded-lg bg-violet-50 sm:h-7" />
-                <span className="h-4 rounded-lg bg-violet-50 sm:h-7" />
-                <span className="h-4 rounded-lg bg-violet-50 sm:h-7" />
-              </div>
-            </div>
-          </div>
-
-          {/* Search ad */}
-          <div className="sv-float absolute right-[4%] bottom-[10%] w-[40%] rounded-2xl border border-violet-100 bg-white p-2 shadow-xl [--sv-delay:-1s] sm:p-3">
-            <div className="flex items-center gap-1.5 rounded-full bg-violet-50 px-2 py-1.5 text-violet-700">
-              <svg
-                viewBox="0 0 24 24"
-                className="size-3 shrink-0"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <circle cx="10.5" cy="10.5" r="6.5" />
-                <path d="m16 16 5 5" />
-              </svg>
-              <span className="h-1 flex-1 rounded-full bg-violet-300" />
-            </div>
-
-            <div className="mt-2 flex items-center gap-2">
-              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-violet-50 text-violet-700 sm:size-8">
-                <svg
-                  viewBox="0 0 24 24"
-                  className="size-3.5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinejoin="round"
-                >
-                  <path d="M3 9v5h5l10 4V5L8 9H3Zm5 5 2 5M8 9v5" />
-                </svg>
-              </span>
-              <div className="min-w-0 flex-1 space-y-1">
-                <p className="text-[8px] font-bold tracking-wide text-violet-700 uppercase sm:text-[10px]">
-                  Sponsored
-                </p>
-                <div className="h-1.5 rounded-full bg-violet-900/60" />
-                <div className="h-1 w-2/3 rounded-full bg-violet-100" />
-              </div>
-            </div>
+          {/* Meta Ads leads */}
+          <div className="sv-float absolute right-[4%] bottom-[3%] h-[25%] w-[40%] [--sv-delay:-1s] overflow-hidden rounded-2xl border border-violet-100 bg-white shadow-xl">
+            <Image
+              src="/hero-meta-leads.webp"
+              alt=""
+              width={800}
+              height={500}
+              unoptimized
+              className="block size-full object-cover"
+            />
           </div>
         </div>
       </div>
